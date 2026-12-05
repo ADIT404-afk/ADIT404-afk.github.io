@@ -12,6 +12,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css" />
+<style>
+.exp{margin-bottom:60px}
+.exp-title{font-size:1.1rem;font-weight:700}
+.exp-meta{font:.75rem 'Share Tech Mono',monospace;color:var(--cyan);margin:4px 0 18px}
+.exp-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.exp-item{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px 18px}
+.exp-item h3{font-size:.9rem;font-weight:700}
+.exp-time{font:.7rem 'Share Tech Mono',monospace;color:var(--muted);margin-top:2px}
+.exp-item p{font-size:.85rem;color:var(--soft);line-height:1.6;margin-top:6px}
+.exp-tools{font:.75rem 'Share Tech Mono',monospace;color:var(--soft);margin-bottom:24px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.gallery figure{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.gallery img{width:100%;height:170px;object-fit:cover;display:block}
+.gallery figcaption{font:.7rem 'Share Tech Mono',monospace;color:var(--soft);padding:8px 10px;line-height:1.5}
+</style>
 </head>
 <body>
 <div class="wrapper">
@@ -60,6 +75,34 @@
     <span class="status wip">⟳ On Progress</span>
     <span class="hint">tap untuk lihat versi pertama</span>
   </button>
+</div>
+
+<div class="exp">
+  <p class="section-label">// Pengalaman</p>
+  <h2 class="exp-title">PKL di GGCLink</h2>
+  <p class="exp-meta">Juli – Desember 2026 · Siswa PKL, TJKT</p>
+  <div class="exp-list">
+    <div class="exp-item">
+      <h3>NOC</h3>
+      <p class="exp-time">±1 bulan</p>
+      <p>Memantau kondisi jaringan dari ruang NOC.</p>
+    </div>
+    <div class="exp-item">
+      <h3>Service</h3>
+      <p>Perbaikan dan penanganan perangkat ONU.</p>
+    </div>
+    <div class="exp-item">
+      <h3>QC</h3>
+      <p>Pengecekan kualitas perangkat sebelum dipakai.</p>
+    </div>
+  </div>
+  <p class="exp-tools">Tools: WifiInfoView, web panel OLT EPON</p>
+  <div class="gallery">
+    <figure><img src="img/pkl-onu-repair.jpg" alt="Meja perbaikan perangkat ONU" loading="lazy" /><figcaption>Meja perbaikan ONU</figcaption></figure>
+    <figure><img src="img/pkl-onu-test.jpg" alt="ONU GGCLink dengan indikator LAN menyala" loading="lazy" /><figcaption>Pengujian ONU, indikator LAN</figcaption></figure>
+    <figure><img src="img/pkl-wifi-scan.jpg" alt="Hasil scan WiFi: channel dan kekuatan sinyal" loading="lazy" /><figcaption>Analisis WiFi: channel dan sinyal</figcaption></figure>
+    <figure><img src="img/pkl-olt-onu-list.jpg" alt="Panel OLT EPON dengan daftar ONU online" loading="lazy" /><figcaption>Panel OLT: daftar ONU online</figcaption></figure>
+  </div>
 </div>
 
 <div class="cert-section">
