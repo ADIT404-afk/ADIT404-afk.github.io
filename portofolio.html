@@ -13,19 +13,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css" />
 <style>
-.exp{margin-bottom:60px}
+.exp{margin-bottom:50px}
+.exp-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px 20px}
 .exp-title{font-size:1.1rem;font-weight:700}
-.exp-meta{font:.75rem 'Share Tech Mono',monospace;color:var(--cyan);margin:4px 0 18px}
-.exp-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
-.exp-item{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:14px 18px}
-.exp-item h3{font-size:.9rem;font-weight:700}
-.exp-time{font:.7rem 'Share Tech Mono',monospace;color:var(--muted);margin-top:2px}
-.exp-item p{font-size:.85rem;color:var(--soft);line-height:1.6;margin-top:6px}
-.exp-tools{font:.75rem 'Share Tech Mono',monospace;color:var(--soft);margin-bottom:24px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.gallery figure{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden}
-.gallery img{width:100%;height:170px;object-fit:cover;display:block}
-.gallery figcaption{font:.7rem 'Share Tech Mono',monospace;color:var(--soft);padding:8px 10px;line-height:1.5}
+.exp-meta{font:.75rem 'Share Tech Mono',monospace;color:var(--cyan);margin:4px 0 14px}
+.exp-rows{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.exp-rows li{font-size:.85rem;color:var(--soft);line-height:1.5}
+.exp-rows b{color:var(--text);margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font:.7rem 'Share Tech Mono',monospace;color:var(--cyan);border:1px solid var(--border);border-radius:20px;padding:4px 10px}
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px;margin-top:16px}
+.thumb{flex:0 0 62%;max-width:240px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.thumb:hover{border-color:var(--cyan)}
+.thumb img{width:100%;height:150px;object-fit:cover;display:block}
+.thumb span{display:block;font:.7rem 'Share Tech Mono',monospace;color:var(--soft);padding:8px 10px}
+.gallery-hint{font:.65rem 'Share Tech Mono',monospace;color:var(--muted)}
+.modal-box.wide{max-width:min(94vw,760px);width:94%}
+.modal-box.wide img{max-height:72vh;object-fit:contain;background:#000}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--cyan);border-radius:8px;padding:18px 20px;margin-bottom:60px}
+.cta p{font-size:.9rem;font-weight:700}
+.cta .cta-group{margin-top:0}
 </style>
 </head>
 <body>
@@ -79,30 +86,23 @@
 
 <div class="exp">
   <p class="section-label">// Pengalaman</p>
-  <h2 class="exp-title">PKL di GGCLink</h2>
-  <p class="exp-meta">Juli – Desember 2026 · Siswa PKL, TJKT</p>
-  <div class="exp-list">
-    <div class="exp-item">
-      <h3>NOC</h3>
-      <p class="exp-time">±1 bulan</p>
-      <p>Memantau kondisi jaringan dari ruang NOC.</p>
-    </div>
-    <div class="exp-item">
-      <h3>Service</h3>
-      <p>Perbaikan dan penanganan perangkat ONU.</p>
-    </div>
-    <div class="exp-item">
-      <h3>QC</h3>
-      <p>Pengecekan kualitas perangkat sebelum dipakai.</p>
-    </div>
+  <div class="exp-card">
+    <h2 class="exp-title">PKL di GGCLink</h2>
+    <p class="exp-meta">Juli – Desember 2026 · Siswa PKL, TJKT</p>
+    <ul class="exp-rows">
+      <li><b>NOC</b>±1 bulan: memantau kondisi jaringan.</li>
+      <li><b>Service</b>Perbaikan dan penanganan perangkat ONU.</li>
+      <li><b>QC</b>Pengecekan kualitas perangkat sebelum dipakai.</li>
+    </ul>
+    <div class="chips"><span>WifiInfoView</span><span>Panel OLT EPON</span></div>
   </div>
-  <p class="exp-tools">Tools: WifiInfoView, web panel OLT EPON</p>
   <div class="gallery">
-    <figure><img src="img/pkl-onu-repair.jpg" alt="Meja perbaikan perangkat ONU" loading="lazy" /><figcaption>Meja perbaikan ONU</figcaption></figure>
-    <figure><img src="img/pkl-onu-test.jpg" alt="ONU GGCLink dengan indikator LAN menyala" loading="lazy" /><figcaption>Pengujian ONU, indikator LAN</figcaption></figure>
-    <figure><img src="img/pkl-wifi-scan.jpg" alt="Hasil scan WiFi: channel dan kekuatan sinyal" loading="lazy" /><figcaption>Analisis WiFi: channel dan sinyal</figcaption></figure>
-    <figure><img src="img/pkl-olt-onu-list.jpg" alt="Panel OLT EPON dengan daftar ONU online" loading="lazy" /><figcaption>Panel OLT: daftar ONU online</figcaption></figure>
+    <button type="button" class="thumb" data-src="img/pkl-onu-repair.jpg" data-cap="Meja perbaikan ONU"><img src="img/pkl-onu-repair.jpg" alt="Meja perbaikan perangkat ONU" style="object-position:50% 50%" loading="lazy" /><span>Meja perbaikan ONU</span></button>
+    <button type="button" class="thumb" data-src="img/pkl-onu-test.jpg" data-cap="Pengujian ONU, indikator LAN"><img src="img/pkl-onu-test.jpg" alt="ONU GGCLink dengan indikator LAN menyala" style="object-position:50% 85%" loading="lazy" /><span>Pengujian ONU, indikator LAN</span></button>
+    <button type="button" class="thumb" data-src="img/pkl-wifi-scan.jpg" data-cap="Analisis WiFi: channel dan sinyal"><img src="img/pkl-wifi-scan.jpg" alt="Hasil scan WiFi: channel dan kekuatan sinyal" style="object-position:50% 50%" loading="lazy" /><span>Analisis WiFi: channel dan sinyal</span></button>
+    <button type="button" class="thumb" data-src="img/pkl-olt-onu-list.jpg" data-cap="Panel OLT: daftar ONU online"><img src="img/pkl-olt-onu-list.jpg" alt="Panel OLT EPON dengan daftar ONU online" style="object-position:50% 30%" loading="lazy" /><span>Panel OLT: daftar ONU online</span></button>
   </div>
+  <p class="gallery-hint">geser ke samping, tap foto untuk perbesar</p>
 </div>
 
 <div class="cert-section">
@@ -115,6 +115,13 @@
       </div>
       <div class="cert-year">2023–2026</div>
     </button>
+  </div>
+</div>
+<div class="cta">
+  <p>Lagi cari kandidat NOC atau Network Engineer? Ngobrol yuk.</p>
+  <div class="cta-group">
+    <a href="contact.html" class="btn btn-primary">Hubungi Saya</a>
+    <a href="https://github.com/ADIT404-afk" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </div>
 </main>
@@ -142,6 +149,25 @@
   </div>
 </div>
 
+<div class="modal" id="modalFoto" role="dialog" aria-modal="true" aria-label="Foto PKL">
+  <div class="modal-box wide">
+    <button type="button" class="modal-close" aria-label="Tutup">✕</button>
+    <img id="fotoBesar" alt="" />
+    <p id="fotoCap"></p>
+  </div>
+</div>
+
 <script src="script.js" defer></script>
+<script>
+document.querySelectorAll('.thumb').forEach(function(b){
+  b.addEventListener('click',function(){
+    var img=document.getElementById('fotoBesar');
+    img.src=b.dataset.src;
+    img.alt=b.querySelector('img').alt;
+    document.getElementById('fotoCap').textContent=b.dataset.cap;
+    openModal('modalFoto',b);
+  });
+});
+</script>
 </body>
 </html>
